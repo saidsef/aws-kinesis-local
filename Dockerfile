@@ -1,4 +1,4 @@
-FROM docker.io/node:26.13-alpine AS build
+FROM docker.io/node:26.14-alpine AS build
 
 WORKDIR /src
 
@@ -12,7 +12,7 @@ COPY src ./src
 RUN npm run build \
  && cp package.json dist/package.json
 
-FROM docker.io/node:26.13-alpine
+FROM docker.io/node:26.14-alpine
 
 ARG VERSION=dev
 
